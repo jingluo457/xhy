@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <title>系统运行日志</title>
+    <style>
+        *{font-family:"微软雅黑",Arial,sans-serif;margin:0;padding:0}
+        body{background:#f5f7fa;padding:20px}
+        .container{max-width:1000px;margin:0 auto;background:white;padding:24px;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,0.08)}
+        .log-box{background:#1e1e1e;color:#0f0;padding:16px;border-radius:4px;height:500px;overflow-y:auto;font-family:Consolas,monospace;white-space:pre-wrap}
+        .header{background:#2d8cf0;color:white;padding:20px;border-radius:8px;margin-bottom:20px}
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Linux自动备份与恢复系统</h1>
+        <p>系统运行日志</p>
+    </div>
+    <div class="log-box" id="log">加载中...</div>
+</div>
+
+<script>
+    const API_BASE = '/api.sh';
+    fetch(`${API_BASE}?type=log&t=${new Date().getTime()}`, {cache: 'no-store'})
+    .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.text();
+    })
+    .then(data => document.getElementById('log').textContent = data || '暂无日志')
+    .catch(err => document.getElementById('log').textContent = `日志加载失败: ${err.message}`);
+</script>
+</body>
+</html>
